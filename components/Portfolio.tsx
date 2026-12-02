@@ -54,10 +54,11 @@ export default function Portfolio() {
   const { scrollY } = useScroll();
   const wmY = useTransform(scrollY, [0, 700], [0, 140]);
   const links = ids.map((id, i) => ({ href: `#${id}`, label: c.nav[i] }));
-  const stats: [number, number, string][] = [[projects.length, 0, c.stats[0]], [certs.length, 0, c.stats[1]], ];
   const btn1 = "rounded-full bg-brand px-6 py-3 font-semibold text-onbrand shadow-lg shadow-sky-500/20 transition hover:-translate-y-0.5";
   const btn2 = "rounded-full border border-ink/25 bg-surface/60 px-6 py-3 font-semibold backdrop-blur transition hover:-translate-y-0.5 hover:border-ink";
-
+  const DownloadIcon = () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" /></svg>
+  );
   return (
     <main className="relative overflow-x-clip">
       <FloatingNav lang={lang} onLang={setLang} links={links} />
@@ -155,33 +156,34 @@ export default function Portfolio() {
       </div>
 
       {/* TENTANG: bento */}
-      <Section id="about" title={c.aboutT}>
-        <div className="grid gap-5 md:grid-cols-3">
-          <Reveal className="md:col-span-2 md:row-span-2">
-            <div className="relative h-full overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-emerald-100 via-surface to-sky-100 p-8 shadow-sm dark:from-emerald-950 dark:via-surface dark:to-blue-950 md:p-10">
-              <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-sky-400/25 blur-2xl" aria-hidden />
-              <p className="relative max-w-xl text-xl leading-relaxed md:text-2xl">{c.about}</p>
-              <a href="/CV-Angelica-Regina-Irvan.pdf" download className={`${btn1} relative mt-8 inline-flex items-center gap-2`}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" /></svg>{c.cv}
+      
+    <Section id="about" title={c.aboutT}>
+      <div className="grid gap-5 md:grid-cols-3">
+        <Reveal className="md:col-span-2 md:row-span-3">
+          <div className="relative h-full overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-emerald-100 via-surface to-sky-100 p-8 shadow-sm dark:from-emerald-950 dark:via-surface dark:to-blue-950 md:p-10">
+            <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-sky-400/25 blur-2xl" aria-hidden />
+            <p className="relative max-w-xl text-xl leading-relaxed md:text-2xl">{c.about}</p>
+            <div className="relative mt-8 flex flex-wrap gap-3">
+              <a href="/CV-Angelica-Regina-Irvan-ID.pdf" download className={`${btn1} inline-flex items-center gap-2`}>
+                <DownloadIcon />{c.cvId}
+              </a>
+              <a href="/CV-Angelica-Regina-Irvan-EN.pdf" download className={`${btn2} inline-flex items-center gap-2`}>
+                <DownloadIcon />{c.cvEn}
               </a>
             </div>
-          </Reveal>
-          {stats.map(([n, d, label], i) => (
-            <Reveal key={label} delay={0.1 + i * 0.08} className={i > 1 ? "md:col-span-1" : ""}>
-              <div className="h-full rounded-[2rem] border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-300/30">
-                <p className="bg-gradient-to-br from-emerald-500 to-blue-600 bg-clip-text text-5xl font-extrabold text-transparent"><Counter to={n} dec={d} /></p>
-                <p className="mt-1 text-sm text-muted">{label}</p>
-              </div>
-            </Reveal>
-          ))}
-          <Reveal delay={0.2} className="md:col-span-3">
-            <div className="flex items-start gap-4 rounded-[2rem] border border-line bg-surface p-6">
-              <span className="relative mt-1.5 flex h-3 w-3 shrink-0"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" /><span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" /></span>
-              <div><p className="font-semibold">{c.nowT}</p><p className="text-muted">{c.now}</p></div>
+          </div>
+        </Reveal>
+
+        {c.aboutInfo.map((x, i) => (
+          <Reveal key={x.label} delay={0.1 + i * 0.08}>
+            <div className="h-full rounded-[2rem] border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-300/30">
+              <p className="font-mono text-xs uppercase tracking-wide text-muted">{x.label}</p>
+              <p className="mt-2 bg-gradient-to-br from-emerald-500 to-blue-600 bg-clip-text text-xl font-extrabold text-transparent">{x.value}</p>
             </div>
           </Reveal>
-        </div>
-      </Section>
+        ))}
+      </div>
+    </Section>
 
       {/* KEAHLIAN + laptop & ponsel */}
       <Section id="skills" title={c.skillsT} className="bg-gradient-to-b from-transparent via-emerald-200/30 to-transparent dark:via-emerald-900/20">
@@ -279,19 +281,62 @@ export default function Portfolio() {
       </Section>
 
       {/* KONTAK */}
-      <Section id="contact" title={c.contactT}>
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-blue-800 via-blue-600 to-emerald-500 p-8 text-white shadow-2xl shadow-blue-500/30 md:p-14">
-            <div className="absolute -right-16 -top-16 h-64 w-64 animate-float rounded-full bg-white/15 blur-2xl" aria-hidden />
-            <p className="relative max-w-xl text-xl md:text-2xl">{c.contact}</p>
-            <div className="relative mt-8 flex flex-wrap gap-3 text-navy-900">
-              <a href={`mailto:${profile.email}`} className="rounded-full bg-white px-6 py-3 font-semibold transition hover:-translate-y-0.5">{c.email}</a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="rounded-full bg-white/90 px-6 py-3 font-semibold transition hover:-translate-y-0.5">LinkedIn</a>
-            </div>
-          </div>
-        </Reveal>
-      </Section>
+<Section id="contact" title={c.contactT}>
+  <Reveal>
+    <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-navy-900 via-blue-800 to-emerald-600 p-8 text-white shadow-2xl shadow-blue-500/30 md:p-14">
+      {/* dekorasi */}
+      <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 animate-float rounded-full bg-sky-300/25 blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute -bottom-20 -left-10 h-72 w-72 animate-float rounded-full bg-emerald-300/25 blur-3xl [animation-delay:2s]" aria-hidden />
+      <span className="pointer-events-none absolute -bottom-24 right-4 select-none text-[18rem] font-black leading-none text-white/[0.07]" aria-hidden>@</span>
 
+      <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+        {/* kiri: headline */}
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300" />
+            </span>
+            {c.avail}
+          </span>
+
+          <h3 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl">
+            {c.contactHead1}
+            <span className="block bg-gradient-to-r from-emerald-200 to-sky-200 bg-clip-text text-transparent">{c.contactHead2}</span>
+          </h3>
+
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/85">{c.contact}</p>
+          <a href={`mailto:${profile.email}`} className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-navy-900 shadow-lg transition hover:-translate-y-0.5">
+            {c.email} <span aria-hidden>→</span>
+          </a>
+        </div>
+
+        {/* kanan: kartu kontak */}
+        <div className="space-y-4">
+          <a href={`mailto:${profile.email}`} className="group flex items-center gap-4 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-md transition hover:-translate-y-1 hover:bg-white/20">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-blue-700">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs uppercase tracking-wide text-white/70">Email</span>
+              <span className="block truncate font-semibold">{profile.email}</span>
+            </span>
+            <span className="transition group-hover:translate-x-1" aria-hidden>→</span>
+          </a>
+
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-md transition hover:-translate-y-1 hover:bg-white/20">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-lg font-black text-blue-700">in</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs uppercase tracking-wide text-white/70">LinkedIn</span>
+              <span className="block truncate font-semibold">Angelica Regina Irvan</span>
+            </span>
+            <span className="transition group-hover:translate-x-1" aria-hidden>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </Reveal>
+</Section>
       <footer className="border-t border-line py-8 text-center text-sm text-muted">© {new Date().getFullYear()} {profile.name}</footer>
     </main>
   );

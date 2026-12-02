@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import SkillIcon from "./SkillIcon";
 
 const phoneCode = ["class Home extends StatelessWidget {", "  Widget build(ctx) {", "    return Scaffold(", "      body: Hero(),  // hello", "    );", "  }", "}"];
 const laptopCode = [
@@ -14,10 +15,10 @@ const laptopCode = [
   "}",
 ];
 const sceneChips = [
-  { name: "Kotlin", l: 0, t: 290 },
-  { name: "Flutter", l: 100, t: 340 },
-  { name: "Java", l: 6, t: 390 },
-  { name: "Figma", l: 120, t: 428 },
+  { name: "Kotlin",  l: 330, t: -4,  dur: 4.0, delay: 0 },
+  { name: "PHP",     l: -30, t: 110, dur: 5.0, delay: 0.6 },
+  { name: "Flutter", l: 432, t: 336, dur: 4.5, delay: 1.1 },
+  { name: "Figma",   l: 180, t: 218, dur: 4.2, delay: 0.9 },
 ];
 
 function PhoneCode() {
@@ -71,10 +72,13 @@ export default function DevScene() {
       <div className="absolute left-0 top-0 h-[470px] w-[480px] origin-top-left scale-[0.62] min-[400px]:scale-[0.72] sm:scale-100">
         <div className="absolute left-0 top-0"><LaptopCode /></div>
         <div className="absolute bottom-0 right-0"><PhoneCode /></div>
-        {sceneChips.map((c, i) => (
-          <motion.span key={c.name} animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 4 + i, delay: i * 0.5 }}
-            className="absolute rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs shadow-md"
-            style={{ left: c.l, top: c.t }}>{c.name}</motion.span>
+        {sceneChips.map((c) => (
+          <motion.span key={c.name} title={c.name} aria-label={c.name}
+            animate={{ y: [0, -10, 0] }}
+            transition={{ repeat: Infinity, duration: c.dur, delay: c.delay, ease: "easeInOut" }}
+            className="absolute z-10" style={{ left: c.l, top: c.t }}>
+            <SkillIcon name={c.name} color="from-emerald-400 to-blue-500" />
+          </motion.span>
         ))}
       </div>
     </div>

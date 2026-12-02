@@ -23,6 +23,8 @@ const si = (n: string) => `https://cdn.simpleicons.org/${n}`;
 export const skillIcons: Record<string, string> = {
   Kotlin: dev("kotlin"),
   "Jetpack Compose": si("jetpackcompose"),
+  Java: dev("java"),
+  TypeScript: dev("typescript"),
   Flutter: dev("flutter"),
   Firebase: dev("firebase"),
   HTML: dev("html5"),
@@ -54,6 +56,8 @@ export type Project = {
   link?: string;                        // link demo / GitHub / Figma
 };
 
+
+
 // Pakai slug kalau ada; kalau tidak, dibuat otomatis dari judul
 export const slugOf = (p: Project) =>
   p.slug ?? p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -78,7 +82,7 @@ export const projects: Project[] = [
     // ✏️ Aktifkan baris di bawah satu per satu setelah filenya ada di public/projects/new-bsb/
     image: "/projects/new-bsb/cover.png",
     shots: ["/projects/new-bsb/shot-1.png", "/projects/new-bsb/shot-2.png", "/projects/new-bsb/shot-3.png", "/projects/new-bsb/shot-4.png"],
-    youtube: "hTY4CcDYsi4",
+    // youtube: "hTY4CcDYsi4",
   },
   {
     title: "Sipena: Sistem Penilaian Kinerja Pegawai (KKPKP)",
@@ -91,7 +95,7 @@ export const projects: Project[] = [
     features: [
       { id: "Penilaian oleh penyelia untuk Teller, Customer Service, Satpam, dan kondisi fisik cabang", en: "Supervisor evaluation of Tellers, Customer Service, Security, and branch facilities" },
       { id: "Persetujuan penilaian (approve/reject) oleh Pinca dan Wakil Pinca", en: "Evaluation approval (approve/reject) by the Branch Head and Deputy" },
-      { id: "Backoffice Divisi OPR untuk mengelola user, cabang, hak akses, periode, dan aspek penilaian", en: "OPR Division Backoffice to manage users, branches, access rights, periods, and evaluation aspects" },
+      { id: "Backoffice untuk mengelola user, cabang, hak akses, periode, dan aspek penilaian", en: "OPR Division Backoffice to manage users, branches, access rights, periods, and evaluation aspects" },
       { id: "Laporan hasil penilaian: IKL per tugas, WOM, IKL overall, dan status penilaian", en: "Evaluation reports: IKL per task, WOM, overall IKL, and evaluation status" },
     ],
     image: "/projects/kinerja-pegawai/cover.png",
@@ -401,14 +405,17 @@ export const t = {
     aboutInfo: [
       { label: "Bahasa", value: "Indonesia (aktif), Inggris (pasif)" },
       { label: "Terbuka untuk", value: "Software, Mobile, Web" },
-      { label: "Fokus", value: "Flutter & UI/UX mobile" },
     ],
     eduT: "Pendidikan",
     edu: "D3 Teknik Komputer, Politeknik Negeri Sriwijaya (2021–2024), IPK 3.37/4.00",
     certT: "Sertifikat kompetensi BNSP",
     contactT: "Mari bekerja sama",
     contact: "Punya peluang atau proyek? Kirim pesan, saya balas secepatnya.",
-    email: "Kirim email", old: "Portofolio lama", view: "Lihat detail", cv: "Unduh CV", stats: ["Proyek", "Sertifikat BNSP"], nowT: "Sedang dikerjakan", now: "Magang Mobile Application & Technology di Bank Sumsel Babel: membangun dan menyempurnakan aplikasi mobile banking dengan Kotlin.", back: "Kembali ke proyek", overview: "Ringkasan", featT: "Fitur utama", techT: "Teknologi yang dipakai", videoT: "Video demo", shotsT: "Tampilan aplikasi", play: "Putar video demo", next: "Proyek berikutnya", repo: "Buka tautan proyek",
+    email: "Kirim email", old: "Portofolio lama", view: "Lihat detail", cv: "Unduh CV", cvId: "Unduh CV (Indonesia)", cvEn: "Unduh CV (Inggris)",
+avail: "Terbuka untuk peluang baru",
+contactHead1: "Punya ide atau peluang?", contactHead2: "Ayo wujudkan bersama.",
+locT: "Lokasi",
+ nowT: "Sedang dikerjakan", now: "Magang Mobile Application & Technology di Bank Sumsel Babel: membangun dan menyempurnakan aplikasi mobile banking dengan Kotlin.", back: "Kembali ke proyek", overview: "Ringkasan", featT: "Fitur utama", techT: "Teknologi yang dipakai", videoT: "Video demo", shotsT: "Tampilan aplikasi", play: "Putar video demo", next: "Proyek berikutnya", repo: "Buka tautan proyek",
 all: "Semua", thesisT: "Judul laporan akhir", certHint: "Klik untuk memperbesar",
   },
   en: {
@@ -422,14 +429,16 @@ all: "Semua", thesisT: "Judul laporan akhir", certHint: "Klik untuk memperbesar"
     aboutInfo: [
       { label: "Languages", value: "Indonesian (active), English (passive)" },
       { label: "Open to", value: "Software, Mobile, Web" },
-      { label: "Focus", value: "Flutter & mobile UI/UX" },
     ],
     eduT: "Education & certifications",
     edu: "D3 Computer Engineering, Politeknik Negeri Sriwijaya (2021–2024), GPA 3.37/4.00",
     certT: "BNSP competency certificates",
     contactT: "Let's work together",
     contact: "Have an opportunity or a project? Send a message and I'll reply soon.",
-    email: "Send email", old: "Previous portfolio", view: "View details", cv: "Download CV", stats: ["Projects", "BNSP certificates"], nowT: "Currently", now: "Mobile Application & Technology intern at Bank Sumsel Babel: building and refining a mobile banking app with Kotlin.", back: "Back to projects", overview: "Overview", featT: "Key features", techT: "Technologies used", videoT: "Demo video", shotsT: "App screens", play: "Play demo video", next: "Next project", repo: "Open project link",
+    email: "Send email", old: "Previous portfolio", view: "View details", cv: "Download CV", cvId: "Download CV (Indonesian)", cvEn: "Download CV (English)",
+avail: "Open to new opportunities",
+contactHead1: "Got an idea or opportunity?", contactHead2: "Let's build it together.",
+locT: "Location", nowT: "Currently", now: "Mobile Application & Technology intern at Bank Sumsel Babel: building and refining a mobile banking app with Kotlin.", back: "Back to projects", overview: "Overview", featT: "Key features", techT: "Technologies used", videoT: "Demo video", shotsT: "App screens", play: "Play demo video", next: "Next project", repo: "Open project link",
     all: "All", thesisT: "Final project title", certHint: "Click to enlarge",
   },
 };
