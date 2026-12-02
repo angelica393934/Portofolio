@@ -362,9 +362,9 @@ export const experience: { role: L; org: string; period: L; points: L[] }[] = [
   },
 ];
 export const certs = [
-  { name: "Junior Graphic Designer", img: "/certs/graphic-designer.jpg" },
-  { name: "Junior Mobile Programmer", img: "/certs/mobile-programmer.jpg" },
-  { name: "Database Programming", img: "/certs/database.jpg" },
+  { name: "Junior Graphic Designer", img: "/certs/graphic-designer.png" },
+  { name: "Junior Mobile Programmer", img: "/certs/mobile-programmer.png" },
+  { name: "Database Programming", img: "/certs/database.png" },
 ];
 
 export const education: {
