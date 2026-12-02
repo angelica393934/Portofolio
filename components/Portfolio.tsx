@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { animate, motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useLang } from "@/lib/useLang";
-import { profile, skills, projects, experience, certs, slugOf, t } from "@/data/content";
+import { profile, skills, projects, experience, certs, education, t } from "@/data/content";
 import FloatingNav from "./FloatingNav";
 import { Photo } from "./Photo";
 import DevScene from "./DevScene";
 import SkillIcon from "./SkillIcon";
+import Certificates from "./Certificates";
 import ProjectCard from "./ProjectCard";
 
 const ids = ["about", "skills", "projects", "experience", "contact"];
@@ -240,15 +240,41 @@ export default function Portfolio() {
               </Reveal>
             </li>
           ))}
-        </ol>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <Reveal><div className="h-full rounded-3xl bg-gradient-to-br from-blue-700 to-blue-500 p-7 text-white shadow-lg">
-            <h3 className="mb-2 text-lg font-bold">{c.eduT}</h3><p className="text-white/90">{c.edu}</p></div></Reveal>
-          <Reveal delay={0.1}><div className="h-full rounded-3xl border border-line bg-surface p-7">
-            <h3 className="mb-4 text-lg font-bold">{c.certT}</h3>
-            <ul className="space-y-3">{certs.map((x) => (
-              <li key={x} className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-sm text-white">✓</span>{x}</li>
-            ))}</ul></div></Reveal>
+         </ol>
+
+        {/* PENDIDIKAN */}
+        <div className="mt-16">
+          <Reveal><h3 className="mb-5 text-2xl font-bold">{c.eduT}</h3></Reveal>
+          <div className="grid gap-5 md:grid-cols-2">
+            {education.map((e, i) => {
+              const on = i === 0; // yang terbaru disorot
+              return (
+                <Reveal key={e.school} delay={i * 0.1}>
+                  <div className={`h-full rounded-3xl p-7 ${on ? "bg-gradient-to-br from-blue-700 to-blue-500 text-white shadow-lg" : "border border-line bg-surface"}`}>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={`rounded-full px-3 py-1 font-mono text-xs font-medium ${on ? "bg-white/20" : "bg-gradient-to-r from-emerald-400/20 to-blue-500/20"}`}>{e.period[lang]}</span>
+                      {e.status && <span className="rounded-full bg-emerald-300 px-3 py-1 text-xs font-semibold text-navy-900">{e.status[lang]}</span>}
+                    </div>
+                    <h4 className="mt-4 text-xl font-bold">{e.school}</h4>
+                    <p className={`mt-1 font-medium ${on ? "text-white/90" : "text-brand"}`}>{e.program[lang]}</p>
+                    <p className={`mt-1 text-sm ${on ? "text-white/70" : "text-muted"}`}>{e.place}</p>
+                    {e.thesis && (
+                      <div className="mt-5 border-t border-line pt-4">
+                        <p className="font-mono text-xs uppercase tracking-wide text-muted">{c.thesisT}</p>
+                        <p className="mt-1 text-sm leading-relaxed">{e.thesis[lang]}</p>
+                      </div>
+                    )}
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* SERTIFIKAT */}
+        <div className="mt-20">
+          <Reveal><h3 className="mb-10 text-2xl font-bold">{c.certT}</h3></Reveal>
+          <Certificates hint={c.certHint} />
         </div>
       </Section>
 

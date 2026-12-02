@@ -45,7 +45,6 @@ export type Project = {
   desc: L;
   tags: string[];
   slug?: string;                        // nama URL + nama folder gambar, contoh: "new-bsb"
-  tagline?: L;                          // (tidak dipakai lagi di halaman detail, boleh dihapus)
   features?: L[];                       // daftar fitur (centang)
   youtube?: string;                     // OPSIONAL: ID video YouTube saja, contoh: "dQw4w9WgXcQ"
   shots?: string[];                     // OPSIONAL: galeri otomatis geser, contoh: ["/projects/slug/shot-1.png"]
@@ -82,20 +81,20 @@ export const projects: Project[] = [
     youtube: "hTY4CcDYsi4",
   },
   {
-    title: "Catatan dan Analisis Kinerja Pegawai",
+    title: "Sipena: Sistem Penilaian Kinerja Pegawai (KKPKP)",
     slug: "kinerja-pegawai",
     desc: {
-      id: "Platform digital untuk mencatat, menganalisis, dan memantau kinerja pegawai, lengkap dengan backoffice untuk admin cabang.",
-      en: "A digital platform for recording, analyzing, and monitoring employee performance, with a backoffice for branch admins.",
+      id: "Aplikasi web penilaian kualitas pelayanan cabang bank melalui Kertas Kerja Penilaian Kinerja Pegawai (KKPKP). Penyelia menilai, Pinca atau Wakil Pinca menyetujui atau menolak, dan Backoffice Divisi OPR mengelola data serta laporan. Peran saya: UI/UX designer dan system analyst.",
+      en: "A web app for evaluating bank branch service quality through the Employee Performance Evaluation Worksheet (KKPKP). Supervisors submit the assessments, the Branch Head or Deputy approves or rejects them, and the OPR Division Backoffice manages data and reports. My role: UI/UX designer and system analyst.",
     },
-    tags: ["Website", "Backend", "Backoffice"],
+    tags: ["Web", "UI/UX", "System Analysis"],
     features: [
-      { id: "Dashboard ringkasan kinerja per kantor cabang", en: "Performance summary dashboard per branch office" },
-      { id: "Form aspek penilaian dengan sub-aspek dan poin indikator", en: "Evaluation aspect forms with sub-aspects and indicator points" },
-      { id: "Sebaran unit kerja cabang", en: "Branch work unit distribution" },
-      { id: "Periode evaluasi kinerja yang dapat dikelola", en: "Manageable evaluation periods" },
+      { id: "Penilaian oleh penyelia untuk Teller, Customer Service, Satpam, dan kondisi fisik cabang", en: "Supervisor evaluation of Tellers, Customer Service, Security, and branch facilities" },
+      { id: "Persetujuan penilaian (approve/reject) oleh Pinca dan Wakil Pinca", en: "Evaluation approval (approve/reject) by the Branch Head and Deputy" },
+      { id: "Backoffice Divisi OPR untuk mengelola user, cabang, hak akses, periode, dan aspek penilaian", en: "OPR Division Backoffice to manage users, branches, access rights, periods, and evaluation aspects" },
+      { id: "Laporan hasil penilaian: IKL per tugas, WOM, IKL overall, dan status penilaian", en: "Evaluation reports: IKL per task, WOM, overall IKL, and evaluation status" },
     ],
-    // image: "/projects/kinerja-pegawai/cover.png",
+    image: "/projects/kinerja-pegawai/cover.png",
     // shots: ["/projects/kinerja-pegawai/shot-1.png", "/projects/kinerja-pegawai/shot-2.png", "/projects/kinerja-pegawai/shot-3.png", "/projects/kinerja-pegawai/shot-4.png"],
   },
   {
@@ -134,70 +133,209 @@ export const projects: Project[] = [
     image: "/projects/redesign-mobile-banking/cover.png",
     shots: ["/projects/redesign-mobile-banking/shot-1.png", "/projects/redesign-mobile-banking/shot-2.png", "/projects/redesign-mobile-banking/shot-3.png"],
   },
+  {
+  title: "Pendaftaran SMK Jalur Prestasi",
+  slug: "pendaftaran-smk",
+  desc: {
+    id: "PJP SMK merupakan platform berbasis web untuk memfasilitasi proses pendaftaran calon siswa SMK melalui jalur prestasi di Palembang. Sistem ini menyediakan informasi sekolah, kuota penerimaan, pengajuan pendaftaran, serta pemeringkatan berdasarkan prestasi akademik dan non-akademik.",
+    en: "PJP SMK is a web-based platform that facilitates vocational high school admissions through the achievement track in Palembang. The system provides school information, admission quotas, application submissions, and ranking based on academic and non-academic achievements.",
+  },
+  tags: ["Web", "PHP", "Laravel", "MySQL", "HTML", "CSS",],
+  features: [
     {
-    title: "Arsip SK Piutang Pajak (BAPENDA)",
-    slug: "arsip-sk-bapenda",
-    desc: {
-      id: "Aplikasi web pengarsipan SK penghapusan dan pengurangan piutang pajak; membantu digitalisasi lebih dari 100 arsip.",
-      en: "Web app for archiving tax receivable write-off decrees; helped digitize 100+ archives.",
+      id: "Informasi sekolah dan kuota penerimaan siswa",
+      en: "School information and student admission quotas",
     },
-    tags: ["Web", "PHP", "MySQL"],
-    image: "/projects/arsip-sk-bapenda/cover.png",
-
-  },
-  {
-    title: "Sistem Informasi KPU (Mobile)",
-    slug: "kpu-mobile",
-    desc: {
-      id: "Sistem informasi KPU berbasis aplikasi mobile.",
-      en: "A mobile-based information system for KPU (election commission).",
+    {
+      id: "Pengajuan pendaftaran calon siswa melalui jalur prestasi",
+      en: "Student admission applications through the achievement track",
     },
-    tags: ["Java", "Mobile", "Android",],
-    shotsVariant: "mobile",
-  },
-
-  {
-    title: "Pendaftaran SMK Jalur Prestasi",
-    slug: "pendaftaran-smk",
-    desc: {
-      id: "Aplikasi web pendaftaran SMK di Palembang melalui jalur prestasi.",
-      en: "Web app for vocational high school admissions via the achievement track in Palembang.",
+    {
+      id: "Sistem pemeringkatan berdasarkan prestasi akademik dan non-akademik",
+      en: "Ranking system based on academic and non-academic achievements",
     },
-    tags: ["Web", "PHP", "MySQL"],
+    {
+      id: "Pemantauan dan pengawasan proses pendaftaran oleh otoritas pendidikan",
+      en: "Admission monitoring and supervision by education authorities",
+    },
+    {
+      id: "Transparansi proses seleksi sesuai ketentuan yang berlaku",
+      en: "Transparent selection process in accordance with applicable regulations",
+    },
+  ],
+  image: "/projects/smk/cover.png",
+},{
+  title: "Arsip SK Piutang Pajak (BAPENDA)",
+  slug: "arsip-sk-bapenda",
+  desc: {
+    id: "Aplikasi berbasis web untuk mengelola dan mengarsipkan Surat Keputusan (SK) penghapusan dan pengurangan piutang pajak. Sistem ini membantu proses digitalisasi dokumen arsip serta mempermudah pencarian, penyimpanan, dan pemantauan data piutang pajak.",
+    en: "A web-based application for managing and archiving tax receivable write-off and reduction decrees. The system supports the digitization of archival documents and simplifies document retrieval, storage, and tax receivable monitoring.",
   },
+  tags: ["Web", "PHP", "MySQL"],
+  features: [
+    {
+      id: "Pengelolaan dan penyimpanan arsip SK secara digital",
+      en: "Digital management and storage of tax decrees",
+    },
+    {
+      id: "Pencarian dan penelusuran dokumen arsip",
+      en: "Archival document search and retrieval",
+    },
+    {
+      id: "Pemantauan data piutang dan denda pajak",
+      en: "Tax receivable and penalty monitoring",
+    },
+    {
+      id: "Pembuatan dan pengunduhan laporan SK piutang berdasarkan jenis dan rentang tanggal",
+      en: "Generation and download of tax receivable decree reports by type and date range",
+    },
+  ],
+  image: "/projects/arsip-sk-bapenda/cover.png",
+},
   {
     title: "Pendaftaran Pekan Olahraga POLSRI (POP)",
     slug: "pop-polsri",
     desc: {
-      id: "Sistem informasi pendaftaran Pekan Olahraga POLSRI berbasis web.",
-      en: "Web-based registration system for the POLSRI sports week.",
+      id: "Aplikasi berbasis web untuk memfasilitasi pendaftaran peserta Pekan Olahraga POLSRI (POP). Sistem ini dirancang untuk menyederhanakan proses pendaftaran serta membantu admin dalam mengelola data peserta secara lebih efisien.",
+      en: "A web-based application for managing participant registration for the POLSRI Sports Week (POP). The system simplifies the registration process and helps administrators manage participant data efficiently.",
     },
-    tags: ["Web", "Laravel"],
+    tags: ["Web", "HTML", "CSS", "JavaScript", "Bootstrap"],
+    features: [
+      {
+        id: "Pendaftaran peserta Pekan Olahraga POLSRI secara online",
+        en: "Online registration for POLSRI Sports Week participants",
+      },
+      {
+        id: "Pengisian dan pengelolaan data pendaftaran peserta",
+        en: "Participant registration data submission and management",
+      },
+      {
+        id: "Pengelolaan dan pemantauan data peserta oleh admin",
+        en: "Participant data management and monitoring by administrators",
+      },
+    ],   
+    image: "/projects/pop/cover.png",
   },
   {
-    title: "Sistem Informasi Pramuka PRASDUPA",
-    slug: "prasdupa",
-    desc: {
-      id: "Sistem informasi organisasi Pramuka PRASDUPA berbasis web.",
-      en: "Web-based information system for the PRASDUPA scout organization.",
-    },
-    tags: ["Web"],
+  title: "Sistem Informasi Pramuka PRASDUPA",
+  slug: "prasdupa",
+  desc: {
+    id: "Sistem informasi berbasis web responsif untuk organisasi Pramuka PRASDUPA (Pramuka SMA Negeri 2 Palembang). Platform ini dikembangkan untuk mempermudah pengelolaan dan penyebaran informasi kepramukaan melalui tampilan yang modern, menarik, dan mudah digunakan.",
+    en: "A responsive web-based information system for PRASDUPA (Scout Organization of SMA Negeri 2 Palembang). The platform is designed to simplify the management and distribution of scouting information through a modern, engaging, and user-friendly interface.",
   },
+  tags: ["Web", "HTML", "CSS", "JavaScript", "Bootstrap"],
+  features: [
+    {
+      id: "Penyajian informasi kegiatan dan organisasi Pramuka",
+      en: "Display of scouting organization and activity information",
+    },
+    {
+      id: "Pengelolaan dan publikasi informasi kepramukaan",
+      en: "Management and publication of scouting information",
+    },
+    {
+      id: "Tampilan web responsif dan mudah digunakan",
+      en: "Responsive and user-friendly web interface",
+    },
+  ],
+  image: "/projects/prasdupa/cover.png",
+},
+{
+  title: "PCB Dua Lapis IoT (ESP32)",
+  slug: "iot-esp32",
+  desc: {
+    id: "Merancang Printed Circuit Board (PCB) dua lapis untuk proyek Internet of Things (IoT) berbasis ESP32. Sistem ini mengintegrasikan sensor suhu dan kelembapan untuk pemantauan lingkungan serta kontrol lampu LED RGB secara terintegrasi.",
+    en: "Designed a double-layer Printed Circuit Board (PCB) for an ESP32-based Internet of Things (IoT) project. The system integrates temperature and humidity sensors for environmental monitoring and RGB LED control.",
+  },
+  tags: ["IoT", "ESP32", "PCB Design", "Electronics"],
+  features: [
+    {
+      id: "Perancangan PCB dua lapis untuk perangkat IoT berbasis ESP32",
+      en: "Double-layer PCB design for an ESP32-based IoT device",
+    },
+    {
+      id: "Integrasi sensor untuk pengukuran suhu dan kelembapan",
+      en: "Sensor integration for temperature and humidity measurement",
+    },
+    {
+      id: "Implementasi kontrol lampu LED RGB",
+      en: "RGB LED lighting control implementation",
+    },
+    {
+      id: "Integrasi komponen elektronik dalam satu rangkaian PCB",
+      en: "Integration of electronic components into a single PCB circuit",
+    },
+  ],
+  image: "/projects/iot/cover.png",
+},
   {
     title: "Robot Penghindar Hambatan",
     slug: "robot-penghindar-hambatan",
     desc: { id: "Robot yang mendeteksi dan menghindari rintangan secara otomatis.", en: "A robot that detects and avoids obstacles automatically." },
     tags: ["Embedded", "Hardware"],
+    image: "/projects/robotic/cover.png",
   },
   {
-    title: "Go Laundry & Basis Data Rental Online",
-    slug: "go-laundry",
-    desc: {
-      id: "Aplikasi Go Laundry (Visual Studio) dan model basis data rental online dengan Oracle SQL.",
-      en: "Go Laundry app (Visual Studio) and an online rental database model in Oracle SQL.",
-    },
-    tags: ["Oracle SQL", "Desktop"],
+  title: "Go Laundry",
+  slug: "go-laundry",
+  desc: {
+    id: "Aplikasi desktop Sistem Manajemen Go Laundry yang dikembangkan menggunakan VB.NET untuk mempermudah pengelolaan operasional bisnis laundry, meliputi data pelanggan, karyawan, dan transaksi.",
+    en: "A desktop-based Go Laundry Management System developed using VB.NET to simplify laundry business operations, including customer, employee, and transaction management.",
   },
+  tags: ["Desktop App", "VB.NET", "Visual Studio"],
+  image: "/projects/go-laundry/cover.png",
+  features: [
+    {
+      id: "Pengelolaan data pelanggan",
+      en: "Customer data management",
+    },
+    {
+      id: "Pengelolaan data karyawan",
+      en: "Employee data management",
+    },
+    {
+      id: "Pencatatan dan pengelolaan transaksi laundry",
+      en: "Laundry transaction recording and management",
+    },
+    {
+      id: "Pengelolaan data operasional bisnis laundry",
+      en: "Laundry business operational data management",
+    },
+  ],
+},
+  {
+  title: "Desain Grafis & Branding",
+  slug: "desain-grafis",
+  desc: {
+    id: "Kumpulan karya desain: poster, undangan digital, serta branding lengkap Kemplang Lemaknyo (logo, kemasan, konten media sosial, dan infografis).",
+    en: "A collection of design work: posters, digital invitations, and full Kemplang Lemaknyo branding (logo, packaging, social media, and infographics).",
+  },
+  tags: ["Adobe Illustrator", "Canva", "Branding"],
+  shotsVariant: "web",
+  image: "/projects/desain-grafis/cover.png",
+},
+  {
+  title: "Sistem Informasi KPU (Mobile)",
+  slug: "kpu-mobile",
+  desc: {
+    id: "Aplikasi seluler KPU-KU yang dikembangkan untuk mempermudah proses pendaftaran dan verifikasi dalam pemilu. Aplikasi ini berfokus pada pengelolaan data pemilih, verifikasi identitas, serta penyediaan informasi terkait proses pemilu guna meningkatkan transparansi dan efisiensi administrasi.",
+    en: "A mobile application called KPU-KU designed to simplify election registration and verification processes. It focuses on voter data management, identity verification, and providing election-related information to improve transparency and administrative efficiency.",
+  },
+  tags: ["Android", "Java", "Mobile"],
+  shotsVariant: "mobile",
+  image: "/projects/kpu-mobile/cover.png",
+},
+{
+  title: "Aplikasi Pemesanan Hotel",
+  slug: "hotel-mobile",
+  desc: {
+    id: "Aplikasi mobile untuk mengelola proses reservasi hotel, mulai dari melihat daftar kamar yang tersedia, melakukan pemesanan, hingga mengakses detail transaksi. Dilengkapi antarmuka modern untuk memberikan pengalaman navigasi yang mudah dan praktis bagi pengguna.",
+    en: "A mobile application for managing hotel reservations, from browsing available rooms and making bookings to viewing transaction details. It features a modern interface that provides users with a simple and convenient navigation experience.",
+  },
+  tags: ["Android", "Java", "Mobile"],
+  shotsVariant: "mobile",
+  image: "/projects/hotel-mobile/cover.png",
+},
 ];
 
 export const experience: { role: L; org: string; period: L; points: L[] }[] = [
@@ -223,8 +361,33 @@ export const experience: { role: L; org: string; period: L; points: L[] }[] = [
     ],
   },
 ];
+export const certs = [
+  { name: "Junior Graphic Designer", img: "/certs/graphic-designer.jpg" },
+  { name: "Junior Mobile Programmer", img: "/certs/mobile-programmer.jpg" },
+  { name: "Database Programming", img: "/certs/database.jpg" },
+];
 
-export const certs = ["Junior Mobile Programmer", "Junior Graphic Designer", "Database Programming"];
+export const education: {
+  school: string; program: L; period: L; place: string; status?: L; thesis?: L;
+}[] = [
+  {
+    school: "Universitas Bina Nusantara (BINUS)",
+    program: { id: "S1 Teknik Informatika", en: "B.Sc. Informatics Engineering" },
+    period: { id: "Agu 2026 – Sekarang", en: "Aug 2026 – Present" },
+    status: { id: "Mahasiswa aktif", en: "Active student" },
+    place: "Online, Indonesia",
+  },
+  {
+    school: "Politeknik Negeri Sriwijaya",
+    program: { id: "D3 Teknik Komputer · IPK 3.37/4.00", en: "D3 Computer Engineering · GPA 3.37/4.00" },
+    period: { id: "Sep 2021 – Sep 2024", en: "Sep 2021 – Sep 2024" },
+    place: "Palembang, Indonesia",
+    thesis: {
+      id: "Aplikasi Pendaftaran SMK Melalui Jalur Prestasi Secara Online",
+      en: "Online Vocational High School Admission via Achievement Track Application",
+    },
+  },
+];
 
 export const t = {
   id: {
@@ -240,12 +403,13 @@ export const t = {
       { label: "Terbuka untuk", value: "Software, Mobile, Web" },
       { label: "Fokus", value: "Flutter & UI/UX mobile" },
     ],
-    eduT: "Pendidikan & sertifikat",
+    eduT: "Pendidikan",
     edu: "D3 Teknik Komputer, Politeknik Negeri Sriwijaya (2021–2024), IPK 3.37/4.00",
     certT: "Sertifikat kompetensi BNSP",
     contactT: "Mari bekerja sama",
     contact: "Punya peluang atau proyek? Kirim pesan, saya balas secepatnya.",
     email: "Kirim email", old: "Portofolio lama", view: "Lihat detail", cv: "Unduh CV", stats: ["Proyek", "Sertifikat BNSP"], nowT: "Sedang dikerjakan", now: "Magang Mobile Application & Technology di Bank Sumsel Babel: membangun dan menyempurnakan aplikasi mobile banking dengan Kotlin.", back: "Kembali ke proyek", overview: "Ringkasan", featT: "Fitur utama", techT: "Teknologi yang dipakai", videoT: "Video demo", shotsT: "Tampilan aplikasi", play: "Putar video demo", next: "Proyek berikutnya", repo: "Buka tautan proyek",
+all: "Semua", thesisT: "Judul laporan akhir", certHint: "Klik untuk memperbesar",
   },
   en: {
     nav: ["About", "Skills", "Projects", "Experience", "Contact"],
@@ -266,5 +430,6 @@ export const t = {
     contactT: "Let's work together",
     contact: "Have an opportunity or a project? Send a message and I'll reply soon.",
     email: "Send email", old: "Previous portfolio", view: "View details", cv: "Download CV", stats: ["Projects", "BNSP certificates"], nowT: "Currently", now: "Mobile Application & Technology intern at Bank Sumsel Babel: building and refining a mobile banking app with Kotlin.", back: "Back to projects", overview: "Overview", featT: "Key features", techT: "Technologies used", videoT: "Demo video", shotsT: "App screens", play: "Play demo video", next: "Next project", repo: "Open project link",
+    all: "All", thesisT: "Final project title", certHint: "Click to enlarge",
   },
 };
