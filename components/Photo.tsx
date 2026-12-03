@@ -8,7 +8,7 @@ export function Photo({ className = "" }: { className?: string }) {
     <div className={`relative ${className}`}>
       {ok ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/nobg.PNG" alt="Angelica Regina Irvan" onError={() => setOk(false)} className="h-full w-full object-cover" />
+          <img src="/nobg.png" alt="Angelica Regina Irvan" onError={() => setOk(false)} className="h-full w-full object-cover" />
         ) : (
           <span className="absolute inset-0 grid place-items-center text-6xl font-bold text-navy-800/40">AR</span>
         )}
@@ -22,7 +22,7 @@ export function Avatar() {
     <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-emerald-300 to-sky-400 text-xs font-bold text-navy-900">
       {ok ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src="/me.jpg" alt="" onError={() => setOk(false)} className="h-full w-full object-cover" />
+        <img src="/me.png" alt="" onError={() => setOk(false)} className="h-full w-full object-cover" />
       ) : "AR"}
     </span>
   );

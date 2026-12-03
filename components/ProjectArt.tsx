@@ -27,7 +27,7 @@ export default function ProjectArt({ src, alt, index, scatter = false, clip = tr
           </div>
           {/* padding menjaga gambar tetap utuh saat di-zoom ketika kartu di-hover */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} className={`h-full w-full object-contain ${pad} transition duration-700 ease-out group-hover:scale-105`} />
+          <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-contain ${pad} transition duration-700 ease-out group-hover:scale-105`} />
         </>
       ) : (
         index !== undefined && (
