@@ -71,7 +71,7 @@ export default function Portfolio() {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-20 px-6 select-none text-center text-[15vw] font-black leading-none text-white/70 dark:text-white/10"
         >
-          PORTOFOLIO
+          PORTFOLIO
         </motion.div>
 
         {/* PORTFOLIO - bayangan bawah */}
@@ -80,7 +80,7 @@ export default function Portfolio() {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-[8rem] px-6 select-none text-center text-[15vw] font-black leading-none text-white/20 dark:text-white/[0.025]"
         >
-          PORTOFOLIO
+          PORTFOLIO
         </motion.div>
 
           <svg
