@@ -289,9 +289,9 @@ export default function Portfolio() {
       <div className="pointer-events-none absolute -bottom-20 -left-10 h-72 w-72 animate-float rounded-full bg-emerald-300/25 blur-3xl [animation-delay:2s]" aria-hidden />
       <span className="pointer-events-none absolute -bottom-24 right-4 select-none text-[18rem] font-black leading-none text-white/[0.07]" aria-hidden>@</span>
 
-      <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
         {/* kiri: headline */}
-        <div>
+        <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
@@ -312,14 +312,14 @@ export default function Portfolio() {
         </div>
 
         {/* kanan: kartu kontak */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <a href={`mailto:${profile.email}`} className="group flex items-center gap-4 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-md transition hover:-translate-y-1 hover:bg-white/20">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-blue-700">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-xs uppercase tracking-wide text-white/70">Email</span>
-              <span className="block truncate font-semibold">{profile.email}</span>
+              <span className="block break-all font-semibold">{profile.email}</span>
             </span>
             <span className="transition group-hover:translate-x-1" aria-hidden>→</span>
           </a>
