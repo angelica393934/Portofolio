@@ -110,11 +110,11 @@ export default function Portfolio() {
             <p className="mt-12 bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-3xl font-extrabold text-transparent dark:from-emerald-300 dark:to-sky-300 md:text-4xl">{c.role}</p>
           </motion.div>
           <motion.div
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.15, ease }}
-              className="order-1 mx-auto lg:order-2 lg:self-end"
-            >
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.15, ease }}
+            className="order-1 mx-auto lg:order-2 lg:self-end lg:-mb-[14px]"
+          >
             <Photo className="w-60 animate-float md:w-72 lg:w-[420px]" />
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.3, ease }} className="order-3 lg:self-end lg:pt-12 lg:pb-8">
